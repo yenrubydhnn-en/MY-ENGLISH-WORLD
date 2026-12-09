@@ -2130,7 +2130,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const uniq=(a,key=x=>x)=>[...new Map(a.map(x=>[key(x),x])).values()];
 const DAY=86400000, intervals=[1,3,7,14];
-const storeKey='mew-v3-progress-2026';let persistent=true;
+const studentMode=new URLSearchParams(location.search).get('student')==='1';const storeKey=studentMode?'mew-student-progress-2026':'mew-v3-progress-2026';let persistent=true;
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
 function saveKey(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{persistent=false;toast('Thiết bị không lưu được dữ liệu. Hãy xuất báo cáo trước khi đóng trang.');return false}}
 let db=read(storeKey,{version:3,active:'HS001',profiles:{HS001:{words:{},attempts:[],sessions:[],level:1}}});
@@ -2305,8 +2305,7 @@ for(const [t,p] of Object.entries(AUDIO_MAP)){const match=Object.entries(SGK_AUD
 EMBEDDED_ASSETS['assets/art/ollie.svg']=STORY_ART_14.ollie;
 const releasePage14=setPage;
 setPage=function(html){releasePage14(html);const footer=document.querySelector('footer');if(footer)footer.innerHTML='MY ENGLISH WORLD · Học liệu tiếng Anh lớp 1<br>Dữ liệu lưu trên thiết bị · Không quảng cáo'};
-const releaseMenu14=menu;
-menu=function(){releaseMenu14();if(typeof current?.id==='number'&&(current.id<=4||Object.keys(window.MEW_ART_516||{}).length===45)){const note=document.createElement('p');note.className='notice';note.textContent='🎨 Tranh màu nước và giọng đọc gốc SGK · Unit '+current.id+'';app.prepend(note)}};
+
 
 /* Prefer original textbook recordings where available; retain existing practice recordings. */
 const artExtra=window.MEW_ART_516||{};
@@ -2413,5 +2412,22 @@ function masteryChoose(i){
 }
 function masteryNext(){if(!game?.locked)return;stopAudio();game.idx++;game.locked=false;render();}
 
+
+/* Separate learner link: no access to the teacher's local profile list. */
+if(studentMode){
+ const learnerProfileSelector=profileSelector;
+ profileSelector=function(){let m=meta(profile());return '<div class="profileline"><b>Hồ sơ của em</b><button onclick="editStudent(false)">✏️ Hồ sơ</button><button onclick="newLearner()">+ Người học mới</button></div><p class="small">'+esc([m.name,m.className,m.school].filter(Boolean).join(' · ')||'Chưa nhập thông tin học sinh')+'</p>';};
+ const learnerRoute=route;
+ route=function(){if(['#teacher','#editor','#qr'].includes(location.hash)){location.replace('#home');return;}learnerRoute();};
+ const learnerPage=setPage;
+ setPage=function(html){learnerPage(html);app.querySelectorAll('a[href="#teacher"],a[href="#editor"],a[href="#qr"]').forEach(a=>{let section=a.closest('section');if(section&&section.textContent.includes('Góc giáo viên'))section.remove();else a.remove();});};
+ document.querySelectorAll('header a[href="#teacher"]').forEach(a=>a.remove());
+}
+function newLearner(){
+ if(!studentMode)return editStudent(true);
+ if(!confirm('Bắt đầu hồ sơ mới trên thiết bị này? Kết quả cũ của người học trên link học sinh sẽ không còn hiển thị. Hãy lưu báo cáo trước nếu cần.'))return;
+ stopAudio();stopRecording();
+ db={version:3,active:'HS001',profiles:{HS001:{words:{},attempts:[],sessions:[],level:1}}};persist();go('#home');editStudent(false);
+}
 route();
 </script></body></html>
