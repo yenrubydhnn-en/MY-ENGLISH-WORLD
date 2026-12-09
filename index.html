@@ -2165,10 +2165,10 @@ function switchProfile(code){if(!db.profiles[code])return;db.active=code;persist
 function newProfile(){let code=prompt('Nhập mã ẩn danh, ví dụ 1A-05 (không dùng họ tên thật):','HS'+String(Object.keys(db.profiles).length+1).padStart(3,'0'));if(code===null)return;code=code.trim().toUpperCase();if(!/^[A-Z0-9][A-Z0-9_-]{0,23}$/.test(code)){toast('Chỉ dùng chữ A–Z, số, dấu - hoặc _.');return}if(!db.profiles[code])db.profiles[code]={words:{},attempts:[],sessions:[],level:1};db.active=code;persist();route()}
 const ACTIVITIES=[
 ['learn','🌈','Learn new words','Khám phá từ qua tranh và âm thanh','Discover'],['sentlearn','💬','Listen and repeat','Nghe và nhắc lại mẫu câu','Apply'],['record','🎙️','Speak and record','Ghi âm, nghe lại và tự luyện nói','Apply'],['mission','🏡','Real-life mission','Nói với bạn hoặc người thân','Apply'],
-['listen','🎧','Listen and choose','Nghe từ, chọn tranh đúng','Recognize'],['look','👀','Look and choose','Đọc từ, chọn tranh','Recognize'],['word','🔎','Find the word','Nhìn tranh, chọn từ','Recognize'],['audioWord','🔊','Listen and find the word','Nghe từ, chọn chữ viết','Recognize'],['truefalse','✅','True or false','Tranh và từ có khớp không?','Recognize'],['match','🤝','Match pairs','Chạm tranh rồi chạm từ tương ứng','Practise'],['memory','🃏','Memory game','Lật thẻ tìm cặp tranh – từ','Practise'],['drag','🧲','Drag and drop','Kéo thẻ từ vào đúng tranh; có nút chạm','Practise'],['spell','🔤','Letter puzzle','Xếp chữ cái thành từ','Practise'],['missing','🧩','Missing letter','Tìm chữ cái còn thiếu','Practise'],['phonics','🔠','Phonics twins','Ghép chữ hoa – chữ thường','Discover'],['letterSpot','🔍','Letter detective','Tìm chữ cái mục tiêu trong từ','Recognize'],['bingo','🎯','Listening bingo','Nghe và đánh dấu ô đúng','Practise'],['fish','🐟','Fishing words','Nghe từ, câu cá mang tranh đúng','Practise'],['balloon','🎈','Balloon pop','Nhìn tranh, chọn bóng có từ đúng','Practise'],['shop','🛒','Shopping time','Nghe danh sách, chọn đủ hai đồ vật','Apply'],['puzzle','🧩','Picture puzzle','Mở tranh từng mảnh bằng câu trả lời đúng','Practise'],['rocket','🚀','Rocket adventure','Vượt câu hỏi hỗn hợp để đi qua các hành tinh','Remember'],['sentence','🚂','Sentence train','Xếp từ thành câu','Apply'],['cloze','✏️','Complete the sentence','Chọn từ còn thiếu trong câu','Apply'],['sentlisten','🎵','Listen to the sentence','Nghe và chọn câu đúng','Apply'],['dialogue','🦉','Mini dialogue','Nghe Ollie nói và chọn lời đáp','Apply'],['challenge','🏆','Treasure challenge','Bài kiểm tra tổng hợp độc lập trong web','Remember']];
+['listen','🎧','Listen and choose','Nghe từ, chọn tranh đúng','Recognize'],['look','👀','Look and choose','Đọc từ, chọn tranh','Recognize'],['word','🔎','Find the word','Nhìn tranh, chọn từ','Recognize'],['audioWord','🔊','Listen and find the word','Nghe từ, chọn chữ viết','Recognize'],['truefalse','✅','True or false','Tranh và từ có khớp không?','Recognize'],['match','🤝','Match pairs','Chạm tranh rồi chạm từ tương ứng','Practise'],['memory','🃏','Memory game','Lật thẻ tìm cặp tranh – từ','Practise'],['drag','🧲','Drag and drop','Kéo thẻ từ vào đúng tranh; có nút chạm','Practise'],['spell','🔤','Letter puzzle','Xếp chữ cái thành từ','Practise'],['missing','🧩','Missing letter','Tìm chữ cái còn thiếu','Practise'],['phonics','🔠','Phonics twins','Ghép chữ hoa – chữ thường','Discover'],['letterSpot','🔍','Letter detective','Tìm chữ cái mục tiêu trong từ','Recognize'],['bingo','🎯','Listening bingo','Nghe và đánh dấu ô đúng','Practise'],['fish','🐟','Fishing words','Nghe từ, câu cá mang tranh đúng','Practise'],['balloon','🎈','Balloon pop','Nhìn tranh, chọn bóng có từ đúng','Practise'],['shop','🛒','Shopping time','Nghe danh sách, chọn đủ hai đồ vật','Apply'],['puzzle','🧩','Picture puzzle','Mở tranh từng mảnh bằng câu trả lời đúng','Practise'],['masterMemory','🧠','Memory Master','Quan sát, ghi nhớ và tìm đúng vị trí','Remember'],['masterDetect','🕵️','Mistake Detective','Phát hiện và sửa lỗi từ hoặc câu','Remember'],['masterListen','🎧','Listen and Remember','Nghe, ghi nhớ rồi trả lời câu hỏi','Remember'],['masterExplore','🌍','English Explorer','Vận dụng kiến thức tích lũy qua các unit','Remember'],['sentence','🚂','Sentence train','Xếp từ thành câu','Apply'],['cloze','✏️','Complete the sentence','Chọn từ còn thiếu trong câu','Apply'],['sentlisten','🎵','Listen to the sentence','Nghe và chọn câu đúng','Apply'],['dialogue','🦉','Mini dialogue','Nghe Ollie nói và chọn lời đáp','Apply'],['challenge','🏆','Treasure Challenge','Thử thách độc lập, xem kết quả cuối bài','Remember']];
 const GAME_COUNT=ACTIVITIES.filter(a=>!['learn','sentlearn','record','mission'].includes(a[0])).length; // 23
 const groups=['Discover','Recognize','Practise','Apply','Remember'];
-const groupVi={Discover:'1 · Khám phá',Recognize:'2 · Nhận diện',Practise:'3 · Luyện tập',Apply:'4 · Vận dụng',Remember:'5 · Ghi nhớ'};
+const groupVi={Discover:'1 · Khám phá',Recognize:'2 · Nhận diện',Practise:'3 · Luyện tập',Apply:'4 · Vận dụng',Remember:'5 · Ghi nhớ & Thử thách'};
 const descs={Discover:'📚',Recognize:'👀',Practise:'🎮',Apply:'💬',Remember:'🧠'};
 const dialog=[['Hi, I’m Ollie.','Hi, I’m Bill.'],['What do you have?','I have a car.'],['What is this?','This is my bag.'],['What is this?','This is a dog.'],['What do you like?','I like milk.'],['What colour is the pen?','It’s a red pen.'],['What can you see?','There’s a garden.'],['What does your teacher say?','Touch your hair.'],['How many clocks?','Two.'],['What’s that?','That’s a monkey.'],['What is she doing?','She’s running.'],['What does Ollie say?','Look at the lemons.'],['What is she having?','She’s having noodles.'],['What can you see?','I can see a tiger.'],['What does your teacher say?','Point to your hand.'],['How many windows can you see?','I can see six.']];
 const missions=['Chào bạn bằng tiếng Anh: Hi, I’m … / Bye, …','Cầm một đồ vật và nói I have a …','Chỉ vào túi hoặc mũ của mình và nói This is my …','Chỉ vào tranh và nói This is a …','Nói món mình thích bằng I like …','Chỉ vào bút màu đỏ và nói It’s a red pen.','Chỉ vào tranh khu vườn và nói There’s a …','Một bạn nói Touch your …, bạn kia làm theo.','Đếm đồng hồ trong tranh, hỏi đáp How many clocks? – Two.','Chỉ vào tranh con vật và nói That’s a …','Nhìn người đang chạy và nói She’s running. / He’s running.','Chỉ vào tranh và nói Look at the …','Nhìn tranh bạn đang ăn và nói She’s having …','Chỉ vào đồ chơi và nói I can see a …','Một bạn nói Point to your …, bạn kia chỉ đúng bộ phận.','Cùng người thân đếm cửa sổ và hỏi đáp How many windows can you see?'];
@@ -2199,7 +2199,7 @@ function sayShop(){let x=game.q[game.idx];speak('Find '+x.items.map(w=>w.word).j
 function hearBtn(label='🔊 Listen'){return `<button class="primary" onclick="promptWord()">${label}</button>`}
 function feedback(correct,answer){let f=$('#feedback');if(f){f.textContent=correct?'🌟 Great job!':'💪 Good try! '+answer;f.classList.toggle('bad',!correct)}tone(correct?'good':'bad')}
 function finishQuestion(correct,x=game.q[game.idx],display=x.word){if(game.locked)return;game.locked=true;if(correct)game.score++;else game.miss.push(x);if(x.items){x.items.forEach(w=>record(w,correct))}else record(x,correct);feedback(correct,display);$('#next').innerHTML=`<button class="primary" onclick="advance()">${game.idx===game.q.length-1?'Finish 🏆':'Next →'}</button>`;document.querySelectorAll('[data-answer]').forEach(b=>b.disabled=true)}
-function advance(){stopAudio();stopRecording();game.idx++;if(game.mode==='bingo')bingoRender();else render()}
+function advance(){stopAudio();stopRecording();game.idx++;game.locked=false;if(game.mode==='bingo')bingoRender();else render()}
 function choiceButtons(opts,kind='text',style=''){game.options=opts;return `<div class="choices">${opts.map((o,j)=>`<button data-answer id="opt${j}" class="${style}" onclick="choose(${j})">${kind==='pic'?pic(o):esc(o.label??o.word)}</button>`).join('')}</div>`}
 function render(){if(game.idx>=game.q.length){finish();return}let g=game,x=g.q[g.idx],m=g.mode;g.locked=false;g.chosen=[];g.subselect=new Set();let b='';if(['learn','sentlearn','record'].includes(m)){if(m==='learn'){touchWord(x);persist();b=`${pic(x,true)}<div class="word">${esc(x.word)}</div><p class="muted">${esc(x.vi)}</p>`}else b=`${owl('pic')}<span class="pill">${esc(x.source||'Luyện nói')}</span><div class="word">${esc(x.word)}</div>`;b+=`<div class="bar">${hearBtn('🔊 Listen & repeat')}${m==='record'?'':`<button onclick="advance()">Next →</button>`}</div>`;if(m==='record')b+=`<div class="audio-card"><p>Nghe mẫu, bấm ghi âm rồi nói lại. Bản ghi không tự gửi lên mạng.</p><div class="bar"><button id="recStart" class="rec" onclick="beginRec()">🎙️ Ghi âm</button><button id="recStop" disabled onclick="endRec()">■ Dừng</button></div><div id="recordResult"></div></div><button onclick="advance()">Next →</button>`;gameShell(b);return}
 if(m==='spell'||m==='sentence'){let isSpell=m==='spell',raw=isSpell?Array.from(x.word.replace(/ /g,'')):x.word.split(' ');g.parts=shuf(raw);if(g.parts.join(' ')===raw.join(' ')&&raw.length>1)g.parts.push(g.parts.shift());b=`<h2>${isSpell?'Make the word!':'Make the sentence!'}</h2>${isSpell?pic(x,true):`<span class="pill">${esc(x.source)}</span>`}${hearBtn()}${profile().level===1?`<p class="small">Gợi ý: ${esc(x.word)}</p>`:''}<div class="build" id="built">${isSpell?'_ '.repeat(raw.length):'Tap the words!'}</div><div class="tokens">${g.parts.map((p,i)=>`<button data-answer id="token${i}" onclick="tokenPick(${i})">${esc(p)}</button>`).join('')}</div><button class="quiet" data-answer onclick="undoToken()">↶ Undo</button>`;gameShell(b);return}
@@ -2324,5 +2324,94 @@ const MEW_MORE_DIALOG=[[["Say hello. (Chào bạn)","Hi, I’m Mai."],["Say good
 const MEW_MORE_SENTENCES=[["Hi, I’m Nam.","Hi, I’m Lucy.","Hello, I’m Bill.","Hello, I’m Mai.","Bye, Nam.","Bye, Lucy.","Goodbye, Bill.","Goodbye, Mai."],["I have a cake.","I have a ball.","I have a bike.","I have a book.","I have a car and a cup.","I have a cat and a ball."],["This is my apple.","This is my can.","This is my book.","This is my bike.","This is my ball.","This is my cup."],["This is a door.","This is a cat.","This is a car.","This is a cake.","This is a bag.","This is a hat."],["I like chicken.","I like cake.","I like apples.","I like bananas.","I like chicken and chips.","I like fish and milk."],["It’s a red bell.","It’s a red bag.","It’s a red ball.","It’s a red hat.","It’s a red car.","It’s a red cup."],["There’s a girl.","There’s a dog.","There’s a duck.","There’s a cat.","There’s a car.","There’s a bike."],["Touch your nose.","Touch your ear.","Touch your face.","Touch your arm.","Touch your leg.","Touch your foot.","Touch your horse."],["How many mops?","How many books?","How many balls?","One.","Three.","Four.","Five.","Six."],["That’s my mother.","That’s a dog.","That’s a cat.","That’s a goat.","That’s a duck.","That’s a girl."],["She is running.","He is running.","The girl is running.","The boy is running.","I can run.","Look at the bus.","Look at the truck.","Look at the sun."],["Look at the garden.","Look at the gate.","Look at the goat.","Look at the girl.","Look at the duck.","Look at the dog."],["He’s having noodles.","He’s having bananas.","He’s having nuts.","She’s having chicken.","She’s having fish.","He’s having chips."],["I can see a top.","I can see a monkey.","I can see a mouse.","I can see a goat.","I can see a horse.","I can see a bus."],["Point to your hair.","Point to your head.","Point to your nose.","Point to your ear.","Point to your father.","Point to the football."],["How many doors can you see?","How many books can you see?","I can see one window.","I can see three windows.","I can see four windows.","I can see five windows.","I can see six windows.","I can see two doors."]];
 for(const u of DEFAULT_UNITS){u.practice=[...new Set([...u.practice,...(MEW_MORE_SENTENCES[u.id-1]||[])])];}
 for(const u of units){u.practice=[...new Set([...u.practice,...(MEW_MORE_SENTENCES[u.id-1]||[])])];}
+
+/* Mastery activities — independent question formats and cumulative review. */
+const masteryModes=['masterMemory','masterDetect','masterListen','masterExplore','challenge'];
+const masteryStart=start, masteryRender=render;
+let masteryTimer=null;
+function masteryWords(cumulative=false){
+ const last=Math.max(...current.unitIds), first=Math.min(...current.unitIds), level=profile().level;
+ const from=cumulative?(level===1?first:level===2?Math.max(1,first-1):1):first;
+ return uniq(units.filter(u=>u.id>=from&&u.id<=last).flatMap(uWords),w=>w.word);
+}
+function masteryOptions(x,pool,n){return shuf([x,...shuf(uniq(pool.filter(w=>w.word!==x.word),w=>w.word)).slice(0,n-1)]);}
+function masteryWrong(t){
+ let a=t.split(' ');if(a.length>=3){let b=a.slice();[b[0],b[1]]=[b[1],b[0]];return b.join(' ');}
+ let c=Array.from(t);let i=c.findIndex((v,j)=>j>0&&/[a-z]/i.test(v)&&/[a-z]/i.test(c[j-1])&&v!==c[j-1]);if(i>0){[c[i-1],c[i]]=[c[i],c[i-1]];return c.join('');}return t+'x';
+}
+function masteryMake(kind,pool,i,level){
+ let x=pool[i%pool.length], n=level===1?3:4, id='master-'+kind+'-'+i;
+ if(kind==='memory'){
+ let size=Math.min(pool.length,level+2), seq=shuf(pool).slice(0,size), pos=i%size, w=seq[pos];
+ return {id,kind,word:w.word,unit:w.unit,seq,pos,opts:shuf(seq),seconds:[0,10,7,5][level]};
+ }
+ if(kind==='detect'){
+ let sentences=sentencePool().filter(z=>z.word.split(' ').length>=3), w=level===1||!sentences.length?x:sentences[i%sentences.length];
+ let wrong=masteryWrong(w.word);return {id,kind,word:w.word,unit:w.unit,opts:shuf([{word:w.word},{word:wrong}]),bad:wrong};
+ }
+ if(kind==='listen'){
+ let size=level===1?2:level===2?3:4, seq=shuf(pool).slice(0,Math.min(size,pool.length)), pos=i%seq.length,w=seq[pos];
+ let speech=level===1?seq.map(z=>z.word).join('. '):seq.map((z,j)=>(j===0?'First: ':j===seq.length-1?'Finally: ':'Then: ')+z.word).join('. ');
+ return {id,kind,word:w.word,unit:w.unit,seq,pos,speech,opts:masteryOptions(w,pool,n)};
+ }
+ let sentences=sentencePool().filter(z=>z.word.split(' ').length>=3);
+ if(kind==='context'&&sentences.length&&i%2===0){
+ let w=sentences[i%sentences.length], parts=w.word.split(' '), at=parts.length-1, correct=parts[at];parts[at]='_____';
+ let wrong=masteryWrong(correct), distractors=uniq([wrong,...pool.map(z=>z.word+(/[.!?]$/.test(correct)?correct.slice(-1):''))].filter(z=>z!==correct&&z.toLowerCase()!==correct.toLowerCase()));
+ // A spelling contrast has a single defensible answer, unlike arbitrary fill-in words.
+ return {id,kind:'detect',word:w.word,unit:w.unit,bad:masteryWrong(w.word),opts:shuf([{word:w.word},{word:masteryWrong(w.word)}])};
+ }
+ let seq=shuf(pool).slice(0,Math.min(3,pool.length)), w=seq[i%seq.length];
+ return {id,kind:'context',word:w.word,unit:w.unit,seq,opts:masteryOptions(w,pool,n),pos:seq.indexOf(w)};
+}
+start=function(mode,retry=null){
+ if(!masteryModes.includes(mode))return masteryStart(mode,retry);
+ clearTimeout(masteryTimer);stopAudio();stopRecording();let level=profile().level, pool=shuf(masteryWords(mode==='masterExplore'||mode==='challenge'));
+ if(!pool.length)return;let count=mode==='challenge'?[0,8,10,15][level]:mode==='masterMemory'?4:6;
+ let kinds={masterMemory:['memory'],masterDetect:['detect'],masterListen:['listen'],masterExplore:['context','listen','memory'],challenge:['memory','detect','listen','context']}[mode];
+ let q=Array.from({length:count},(_,i)=>masteryMake(kinds[i%kinds.length],pool,i,level));
+ game={mode,q,idx:0,score:0,miss:[],locked:false,completed:false,started:Date.now(),masterResults:[]};render();
+};
+function masteryShell(body){
+ let g=game;if(g.mode!=='challenge')return gameShell(body);
+ setPage('<div class="game"><div class="spread"><button onclick="menu()">← Hoạt động</button><span class="pill">'+esc(current.label)+' · '+esc(levelName(profile().level))+'</span></div><section class="panel center"><div class="eyebrow">Treasure Challenge</div><p>Câu '+(g.idx+1)+' / '+g.q.length+' · Kết quả hiển thị cuối bài</p><div class="meter"><div style="width:'+Math.round(g.idx/g.q.length*100)+'%"></div></div>'+body+'<div id="feedback" role="status" class="feedback"></div><div id="next"></div></section></div>');
+}
+function masteryButtons(q,images=false){return '<div class="choices">'+q.opts.map((o,j)=>'<button data-answer onclick="masteryChoose('+j+')" id="opt'+j+'">'+(images?pic(o):esc(o.word))+'</button>').join('')+'</div>';}
+function masteryReveal(){
+ let g=game;if(!g||!masteryModes.includes(g.mode))return;let q=g.q[g.idx];if(q.kind!=='memory'||q.revealed)return;q.revealed=true;clearTimeout(masteryTimer);render();
+}
+function masteryHear(){
+ let g=game,q=g?.q[g.idx];if(!q||q.kind!=='listen'||q.heard||g.locked)return;
+ q.heard=true;let b=document.getElementById('masterHear');if(b)b.disabled=true;
+ speak(q.speech);let delay=Math.max(2400,q.seq.length*1600);
+ masteryTimer=setTimeout(()=>{if(game===g&&g.q[g.idx]===q){q.ready=true;render();}},delay);
+}
+render=function(){
+ if(!game||!masteryModes.includes(game.mode))return masteryRender();
+ clearTimeout(masteryTimer);let g=game;if(g.idx>=g.q.length){finish();return}let q=g.q[g.idx], b='';
+ if(q.kind==='memory'){
+ if(!q.revealed){b='<h2>Look and remember!</h2><p>Quan sát thứ tự các hình trong '+q.seconds+' giây.</p><div class="choices">'+q.seq.map((w,i)=>'<div><b>'+(i+1)+'</b>'+pic(w)+'</div>').join('')+'</div><button onclick="masteryReveal()">Em đã nhớ!</button>';masteryShell(b);masteryTimer=setTimeout(()=>{if(game===g&&g.q[g.idx]===q)masteryReveal()},q.seconds*1000);return;}
+ b='<h2>Which picture was number '+(q.pos+1)+'?</h2><p>Hình nào ở vị trí số '+(q.pos+1)+'?</p>'+masteryButtons(q,true);
+ }else if(q.kind==='detect'){
+ b='<h2>Find and fix the mistake!</h2><p>Chọn cách viết đúng.</p><div class="word">'+esc(q.bad)+'</div>'+masteryButtons(q);
+ }else if(q.kind==='listen'){
+ b='<h2>Listen and remember!</h2><p>Nghe danh sách một lần, sau đó chọn hình ở vị trí số '+(q.pos+1)+'.</p>';
+ if(!q.ready){b+='<button id="masterHear" class="primary" onclick="masteryHear()" '+(q.heard?'disabled':'')+'>🔊 '+(q.heard?'Đang nghe…':'Listen')+'</button>';masteryShell(b);return;}
+ b+=masteryButtons(q,true);
+ }else{
+ b='<h2>Find it in the scene!</h2><p>Nhìn nhóm hình. Chọn từ chỉ hình có số '+(q.pos+1)+'.</p><div class="choices">'+q.seq.map((w,i)=>'<div><b>'+(i+1)+'</b>'+pic(w)+'</div>').join('')+'</div>'+masteryButtons(q);
+ }
+ masteryShell(b);
+};
+function masteryChoose(i){
+ let g=game;if(!g||g.locked)return;let q=g.q[g.idx],o=q.opts[i];if(!o)return;
+ let ok=o.word===q.word;g.masterResults.push({question:q.word,answer:o.word,correct:ok});
+ if(g.mode!=='challenge'){q.opts.forEach((v,j)=>{let b=document.getElementById('opt'+j);if(b){if(v.word===q.word)b.classList.add('ok');else if(j===i)b.classList.add('wrong')}});finishQuestion(ok,q);return;}
+ g.locked=true;if(ok)g.score++;else g.miss.push(q);record(q,ok);document.querySelectorAll('[data-answer]').forEach(b=>b.disabled=true);
+ document.getElementById('feedback').textContent='Đã ghi nhận câu trả lời.';
+ document.getElementById('next').innerHTML='<button class="primary" onclick="masteryNext()">Next →</button>';
+}
+function masteryNext(){if(!game?.locked)return;stopAudio();game.idx++;game.locked=false;render();}
+
 route();
 </script></body></html>
